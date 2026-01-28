@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume & Portfolio Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Resume Builder</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#resume-builder">Resume</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#templates">Templates</a>
+                <a href="#ai-tools">AI Tools</a>
+                <button class="btn-primary" id="loginBtn">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Build Your Professional Identity with AI</h1>
+            <p>Create stunning resumes and portfolios that highlight your unique strengths and stand out to recruiters.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary btn-large" id="startBuilding">Start Building Free</button>
+                <button class="btn-secondary btn-large">See Examples</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Professional Resume">
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2>Your Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card" id="profileCard">
+                    <h3><i class="fas fa-user"></i> Profile</h3>
+                    <div id="profileForm">
+                        <input type="text" id="userName" placeholder="Your Name">
+                        <input type="email" id="userEmail" placeholder="Email">
+                        <input type="text" id="targetRole" placeholder="Target Role">
+                        <input type="text" id="industry" placeholder="Industry">
+                        <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" id="progressCard">
+                    <h3><i class="fas fa-chart-line"></i> Completion Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill">0%</div>
+                    </div>
+                    <div class="progress-items">
+                        <div class="progress-item" onclick="showSection('education')">
+                            <span>Education</span>
+                            <i class="fas fa-check-circle" id="eduCheck" style="display: none;"></i>
+                        </div>
+                        <div class="progress-item" onclick="showSection('experience')">
+                            <span>Experience</span>
+                            <i class="fas fa-check-circle" id="expCheck" style="display: none;"></i>
+                        </div>
+                        <div class="progress-item" onclick="showSection('projects')">
+                            <span>Projects</span>
+                            <i class="fas fa-check-circle" id="projCheck" style="display: none;"></i>
+                        </div>
+                        <div class="progress-item" onclick="showSection('skills')">
+                            <span>Skills</span>
+                            <i class="fas fa-check-circle" id="skillsCheck" style="display: none;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Builder -->
+    <section id="resume-builder" class="resume-builder">
+        <div class="container">
+            <h2>AI Resume Builder</h2>
+            <div class="builder-container">
+                <div class="builder-sidebar">
+                    <div class="section" id="educationSection">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <div class="form-group">
+                            <input type="text" id="institution" placeholder="Institution">
+                            <input type="text" id="degree" placeholder="Degree">
+                            <input type="text" id="field" placeholder="Field of Study">
+                            <input type="text" id="gpa" placeholder="GPA">
+                            <textarea id="achievements" placeholder="Achievements (one per line)"></textarea>
+                            <button class="btn-secondary" onclick="addEducation()">Add Education</button>
+                        </div>
+                        <div id="educationList"></div>
+                    </div>
+
+                    <div class="section" id="experienceSection" style="display: none;">
+                        <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                        <div class="form-group">
+                            <input type="text" id="company" placeholder="Company">
+                            <input type="text" id="position" placeholder="Position">
+                            <input type="text" id="expDuration" placeholder="Duration (e.g., 2020-2022)">
+                            <textarea id="expDescription" placeholder="Description (one bullet per line)"></textarea>
+                            <input type="text" id="expSkills" placeholder="Skills used (comma separated)">
+                            <button class="btn-secondary" onclick="addExperience()">Add Experience</button>
+                        </div>
+                        <div id="experienceList"></div>
+                    </div>
+
+                    <div class="section" id="projectsSection" style="display: none;">
+                        <h3><i class="fas fa-code"></i> Projects</h3>
+                        <div class="form-group">
+                            <input type="text" id="projectTitle" placeholder="Project Title">
+                            <textarea id="projectDescription" placeholder="Project Description"></textarea>
+                            <input type="text" id="projectTech" placeholder="Technologies (comma separated)">
+                            <input type="text" id="githubLink" placeholder="GitHub Link">
+                            <input type="text" id="liveDemo" placeholder="Live Demo URL">
+                            <button class="btn-secondary" onclick="addProject()">Add Project</button>
+                        </div>
+                        <div id="projectsList"></div>
+                    </div>
+
+                    <div class="section" id="skillsSection" style="display: none;">
+                        <h3><i class="fas fa-tools"></i> Skills</h3>
+                        <div class="form-group">
+                            <textarea id="technicalSkills" placeholder="Technical Skills (comma separated)"></textarea>
+                            <textarea id="softSkills" placeholder="Soft Skills (comma separated)"></textarea>
+                            <textarea id="tools" placeholder="Tools & Technologies (comma separated)"></textarea>
+                            <button class="btn-secondary" onclick="saveSkills()">Save Skills</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="builder-preview">
+                    <div class="preview-header">
+                        <h3>Live Preview</h3>
+                        <select id="templateSelect" onchange="changeTemplate()">
+                            <option value="modern">Modern Professional</option>
+                            <option value="creative">Creative</option>
+                            <option value="minimal">Minimal</option>
+                        </select>
+                    </div>
+                    <div class="preview-container" id="resumePreview">
+                        <!-- Resume preview will be generated here -->
+                    </div>
+                    <div class="preview-actions">
+                        <button class="btn-primary" onclick="enhanceWithAI()">
+                            <i class="fas fa-magic"></i> Enhance with AI
+                        </button>
+                        <button class="btn-success" onclick="generateResume()">
+                            <i class="fas fa-file-download"></i> Generate & Download
+                        </button>
+                        <button class="btn-secondary" onclick="generatePortfolio()">
+                            <i class="fas fa-globe"></i> Generate Portfolio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section id="ai-tools" class="ai-tools">
+        <div class="container">
+            <h2>AI-Powered Tools</h2>
+            <div class="ai-tools-grid">
+                <div class="ai-tool-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Content Enhancer</h3>
+                    <p>Make your bullet points more impactful</p>
+                    <textarea id="contentToEnhance" placeholder="Paste your content here..."></textarea>
+                    <button class="btn-primary" onclick="enhanceContent()">Enhance</button>
+                    <div id="enhancedResult"></div>
+                </div>
+
+                <div class="ai-tool-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Skill Suggester</h3>
+                    <p>Get personalized skill recommendations</p>
+                    <button class="btn-primary" onclick="suggestSkills()">Suggest Skills</button>
+                    <div id="skillSuggestions"></div>
+                </div>
+
+                <div class="ai-tool-card">
+                    <i class="fas fa-search"></i>
+                    <h3>ATS Optimizer</h3>
+                    <p>Optimize for Applicant Tracking Systems</p>
+                    <button class="btn-primary" onclick="checkATS()">Check ATS Score</button>
+                    <div id="atsScore"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="templates">
+        <div class="container">
+            <h2>Professional Templates</h2>
+            <div class="template-grid">
+                <div class="template-card" onclick="selectTemplate('modern')">
+                    <div class="template-preview modern-template">
+                        <div class="template-header">John Doe</div>
+                        <div class="template-section">Experience</div>
+                    </div>
+                    <h4>Modern Professional</h4>
+                    <p>Clean and corporate</p>
+                </div>
+
+                <div class="template-card" onclick="selectTemplate('creative')">
+                    <div class="template-preview creative-template">
+                        <div class="template-header creative">Jane Smith</div>
+                        <div class="template-section creative">Projects</div>
+                    </div>
+                    <h4>Creative Designer</h4>
+                    <p>For creative fields</p>
+                </div>
+
+                <div class="template-card" onclick="selectTemplate('minimal')">
+                    <div class="template-preview minimal-template">
+                        <div class="template-header minimal">Alex Johnson</div>
+                        <div class="template-section minimal">Skills</div>
+                    </div>
+                    <h4>Minimalist</h4>
+                    <p>Simple and elegant</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Preview -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2>Your Portfolio</h2>
+            <div class="portfolio-preview" id="portfolioPreview">
+                <!-- Portfolio will be generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>AI Resume & Portfolio Builder &copy; 2024. Helping students showcase their best selves.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Sign In / Register</h3>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button class="btn-primary" onclick="login()">Sign In</button>
+            <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
